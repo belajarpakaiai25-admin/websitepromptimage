@@ -2,7 +2,6 @@
 
 import { useState, useRef } from "react";
 import Navbar from "@/components/Navbar";
-import HeroSection from "@/components/HeroSection";
 import GeneratorForm from "@/components/GeneratorForm";
 import ResultsPanel from "@/components/ResultsPanel";
 import type { GenerateResponse } from "@/lib/types";
@@ -21,18 +20,16 @@ export default function HomePage() {
   return (
     <div className="min-h-screen bg-gray-950 text-white">
       <Navbar />
-      <HeroSection />
-
       {/* Generator Section */}
-      <section id="generator" className="px-4 py-20">
+      <section id="generator" className="px-4 pt-10 pb-20">
         <div className="mx-auto max-w-6xl">
           {/* Section header */}
-          <div className="mb-12 text-center">
-            <h2 className="mb-3 text-3xl font-extrabold text-white sm:text-4xl">
-              Generate Iklan Sekarang
-            </h2>
+          <div className="mb-8 text-center">
+            <h1 className="mb-3 text-3xl font-extrabold text-white sm:text-4xl">
+              AdPrompt Generator
+            </h1>
             <p className="mx-auto max-w-xl text-gray-400">
-              Upload foto produkmu dan biarkan AI menganalisis serta membuat
+              Upload foto produk dan logo, biarkan AI menganalisis serta membuat
               materi iklan yang siap pakai.
             </p>
           </div>
