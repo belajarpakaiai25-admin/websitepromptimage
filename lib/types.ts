@@ -1,10 +1,7 @@
-export type Provider = "anthropic" | "google";
 export type ImageMode = "photo" | "design";
 export type ImageStyle = "minimalis" | "editorial" | "lifestyle" | "bold" | "playful" | "moody";
 
 export interface ApiKeys {
-  provider: Provider;
-  anthropicKey: string;
   googleKey: string;
 }
 
@@ -63,7 +60,5 @@ export interface GenerateRequest {
   selectedLayout?: string;
   visualStyle: ImageStyle;
   additionalInfo?: string;
-  provider: Provider;
-  anthropicKey?: string;
   googleKey?: string;
 }

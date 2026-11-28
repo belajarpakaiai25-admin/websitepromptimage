@@ -1,21 +1,205 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Space Grotesk", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ring-accent: rgba(234, 88, 12, 0.28);
+}
+
 @layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
   body {
-    @apply bg-gray-950 text-gray-100 antialiased;
+    @apply bg-[#fafaf9] text-stone-900 antialiased selection:bg-accent-500/20 selection:text-accent-900 dark:bg-[#0a0a0c] dark:text-zinc-100 dark:selection:bg-accent-500/30 dark:selection:text-accent-100;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  /* Refined custom scrollbars */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-stone-300/80 dark:bg-zinc-700/80;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-stone-400 dark:bg-zinc-600;
   }
 }
 
-@layer utilities {
-  .gradient-text {
-    @apply bg-gradient-to-r from-orange-400 to-pink-500 bg-clip-text text-transparent;
+@layer components {
+  /* Studio Elevated Surface */
+  .studio-panel {
+    @apply rounded-2xl border border-stone-200/90 bg-white shadow-studio-md dark:border-zinc-800/90 dark:bg-[#121215] dark:shadow-studio-dark;
   }
 
-  .glass-card {
-    @apply bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl;
+  /* Studio Inset Surface */
+  .studio-inset {
+    @apply rounded-xl border border-stone-200/80 bg-stone-50/80 dark:border-zinc-800/80 dark:bg-[#18181c];
+  }
+
+  /* Tactile Pressable Control (Emil Kowalski press physics) */
+  .pressable {
+    cursor: pointer;
+    transition-property: transform, background-color, border-color, color, box-shadow, opacity;
+    transition-duration: 160ms;
+    transition-timing-function: var(--ease-out);
+  }
+
+  .pressable:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  /* Keyboard Focus Ring */
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500/70 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-[#121215];
+  }
+
+  /* Subtle Architectural Grid Background */
+  .studio-grid-bg {
+    background-image:
+      linear-gradient(to right, rgba(120, 113, 108, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(120, 113, 108, 0.06) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .dark .studio-grid-bg {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  }
+}
+
+/* Hover lift/highlight strictly gated for fine pointer devices */
+@media (hover: hover) and (pointer: fine) {
+  .hover-surface {
+    transition-property: background-color, border-color, color, box-shadow;
+    transition-duration: 180ms;
+    transition-timing-function: var(--ease-out);
+  }
+
+  .hover-surface:hover:not(:disabled) {
+    @apply border-stone-300 bg-stone-100/80 dark:border-zinc-700 dark:bg-zinc-800/70;
+  }
+}
+
+/* Modal entrance from scale(0.96) + opacity (never scale(0)) */
+@keyframes modalBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Subtle staggered reveal for result sections */
+@keyframes studioReveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Blur-masked crossfade for tab/copy transitions */
+@keyframes blurReveal {
+  from {
+    opacity: 0.4;
+    filter: blur(2px);
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+.animate-modal-backdrop {
+  animation: modalBackdropIn 180ms var(--ease-out) forwards;
+}
+
+.animate-modal-panel {
+  transform-origin: center;
+  animation: modalPanelIn 220ms var(--ease-drawer) forwards;
+}
+
+.animate-studio-reveal {
+  opacity: 0;
+  animation: studioReveal 260ms var(--ease-out) forwards;
+}
+
+.animate-blur-reveal {
+  animation: blurReveal 180ms var(--ease-out) forwards;
+}
+
+/* Sonner-inspired toast entrance using @starting-style */
+.studio-toast {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition:
+    opacity 220ms var(--ease-out),
+    transform 260ms var(--ease-drawer);
+}
+
+@starting-style {
+  .studio-toast {
+    opacity: 0;
+    transform: translateY(100%) scale(0.96);
+  }
+}
+
+/* Respect user motion preferences: preserve gentle fades, remove displacement */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .pressable:active:not(:disabled) {
+    transform: none;
+  }
+
+  .animate-modal-panel,
+  .animate-studio-reveal,
+  .animate-blur-reveal {
+    animation-name: modalBackdropIn;
+    animation-duration: 150ms;
+    transform: none;
+    filter: none;
+  }
+
+  .studio-toast {
+    transform: none;
+    transition: opacity 150ms ease;
   }
 }
